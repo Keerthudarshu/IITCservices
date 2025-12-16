@@ -34,10 +34,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href}>
-                <a className={`text-sm font-medium transition-colors hover:text-primary ${location === link.href ? 'text-primary font-bold' : 'text-muted-foreground'}`}>
-                  {link.name}
-                </a>
+              <Link 
+                key={link.name} 
+                href={link.href} 
+                className={`text-sm font-medium transition-colors hover:text-primary ${location === link.href ? 'text-primary font-bold' : 'text-muted-foreground'}`}
+              >
+                {link.name}
               </Link>
             ))}
             <Link href="/get-started">
@@ -58,13 +60,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {isMenuOpen && (
           <div className="md:hidden bg-background border-b border-border p-4 flex flex-col gap-4 shadow-lg absolute w-full animate-in slide-in-from-top-5">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href}>
-                <a 
-                  className={`text-left text-lg font-medium py-3 px-4 rounded-lg hover:bg-muted ${location === link.href ? 'bg-primary/10 text-primary' : 'text-foreground'}`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
+              <Link 
+                key={link.name} 
+                href={link.href}
+                className={`text-left text-lg font-medium py-3 px-4 rounded-lg hover:bg-muted ${location === link.href ? 'bg-primary/10 text-primary' : 'text-foreground'}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.name}
               </Link>
             ))}
             <Link href="/get-started">
@@ -99,10 +101,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4 className="font-bold text-white mb-6 text-lg">Company</h4>
               <ul className="space-y-3 text-sm text-slate-400">
-                <li><Link href="/about"><a className="hover:text-primary transition-colors">About Us</a></Link></li>
-                <li><Link href="/services"><a className="hover:text-primary transition-colors">Services</a></Link></li>
-                <li><Link href="/why-us"><a className="hover:text-primary transition-colors">Why Us</a></Link></li>
-                <li><Link href="/contact"><a className="hover:text-primary transition-colors">Contact</a></Link></li>
+                <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
+                <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
+                <li><Link href="/why-us" className="hover:text-primary transition-colors">Why Us</Link></li>
+                <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
               </ul>
             </div>
 
