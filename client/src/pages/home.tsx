@@ -37,13 +37,33 @@ export default function Home() {
     <Layout>
       {/* Hero Section */}
       <section className="relative pt-16 pb-20 md:pt-32 md:pb-32 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroBg} 
-            alt="Office Background" 
-            className="w-full h-full object-cover opacity-10"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/60 to-background"></div>
+        {/* Animated Background */}
+        <div className="absolute inset-0 z-0 bg-slate-50">
+           {/* Grid Pattern */}
+           <div className="absolute inset-0 z-0 opacity-[0.4]" style={{
+              backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+              backgroundSize: '32px 32px'
+            }}></div>
+            
+           {/* Moving Blobs */}
+           <motion.div 
+             animate={{ 
+               x: [0, 100, 0], 
+               y: [0, -50, 0],
+               scale: [1, 1.2, 1]
+             }}
+             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+             className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] opacity-50"
+           />
+           <motion.div 
+             animate={{ 
+               x: [0, -100, 0], 
+               y: [0, 50, 0],
+               scale: [1, 1.3, 1]
+             }}
+             transition={{ duration: 25, repeat: Infinity, ease: "linear", delay: 2 }}
+             className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/20 rounded-full blur-[120px] opacity-40"
+           />
         </div>
 
         <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -53,7 +73,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary mb-8 animate-in fade-in zoom-in duration-500">
+              <div className="inline-flex items-center rounded-full border border-primary/20 bg-white/80 backdrop-blur-sm px-4 py-1.5 text-sm font-bold text-primary mb-8 animate-in fade-in zoom-in duration-500 shadow-sm">
                 <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
                 The Top 1% of Tech Talent
               </div>
@@ -71,7 +91,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <Link href="/why-us">
-                  <Button size="lg" variant="outline" className="h-14 px-10 text-lg border-2 bg-background/50 backdrop-blur-sm hover:bg-muted">
+                  <Button size="lg" variant="outline" className="h-14 px-10 text-lg border-2 bg-white/80 backdrop-blur-sm hover:bg-muted">
                     Why Choose Us
                   </Button>
                 </Link>
