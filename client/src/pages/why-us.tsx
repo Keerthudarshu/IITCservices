@@ -2,7 +2,7 @@ import Layout from "@/components/layout";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Clock, AlertTriangle, UserX, Calendar, Zap, Shield, CheckCheck, ArrowRight } from "lucide-react";
+import { Users, Clock, AlertTriangle, UserX, Calendar, Zap, Shield, CheckCheck, ArrowRight, XCircle, CheckCircle } from "lucide-react";
 import { Link } from "wouter";
 
 export default function WhyUs() {
@@ -77,6 +77,36 @@ export default function WhyUs() {
                 </Card>
               </motion.div>
             ))}
+          </div>
+
+          {/* Comparison Table */}
+          <div className="mb-20 overflow-x-auto">
+            <h2 className="text-3xl font-heading font-bold text-center mb-12">The IITC Advantage</h2>
+            <div className="min-w-[800px] bg-white rounded-2xl shadow-lg border border-border overflow-hidden">
+              <div className="grid grid-cols-4 p-6 bg-slate-50 border-b border-border font-bold text-lg">
+                <div>Feature</div>
+                <div className="text-center text-primary">IITC Services</div>
+                <div className="text-center text-muted-foreground">Typical Agency</div>
+                <div className="text-center text-muted-foreground">Freelance Market</div>
+              </div>
+              
+              {[
+                { feature: "Vetting Process", iitc: "Top 1% (4-Step)", agency: "Resume matching", market: "None / Self-reported" },
+                { feature: "Replacement Guarantee", iitc: "Lifetime of contract", agency: "30-90 days", market: "None" },
+                { feature: "Time to Hire", iitc: "48 Hours", agency: "2-4 Weeks", market: "Varies wildly" },
+                { feature: "Retention Rate", iitc: "95%+", agency: "~70%", market: "<50%" },
+                { feature: "Pricing Model", iitc: "Transparent / Fixed", agency: "Hidden markups", market: "Hourly / Unpredictable" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-4 p-6 border-b border-border last:border-0 hover:bg-slate-50 transition-colors items-center">
+                  <div className="font-medium">{row.feature}</div>
+                  <div className="text-center font-bold text-primary flex justify-center items-center gap-2">
+                    <CheckCircle className="h-5 w-5" /> {row.iitc}
+                  </div>
+                  <div className="text-center text-muted-foreground">{row.agency}</div>
+                  <div className="text-center text-muted-foreground">{row.market}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Retention Banner */}

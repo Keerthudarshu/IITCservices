@@ -1,12 +1,37 @@
 import Layout from "@/components/layout";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Building2, Code2, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Building2, Code2, Users, Star, TrendingUp, Zap, MessageSquare } from "lucide-react";
 import heroBg from "@assets/generated_images/modern_corporate_office_hero_background.png";
+import avatar1 from "@assets/generated_images/professional_headshot_of_a_male_executive.png";
+import avatar2 from "@assets/generated_images/professional_headshot_of_a_female_executive.png";
+import avatar3 from "@assets/generated_images/professional_headshot_of_a_male_developer.png";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function Home() {
   const brands = ["DBS", "Jio", "Swiggy", "Lenskart", "Jupiter", "BlogVault"];
+
+  const testimonials = [
+    {
+      name: "Michael Chen",
+      role: "CTO, FinTech Global",
+      image: avatar1,
+      quote: "IITC Services cut our hiring time by 70%. The developers we received were productive from day one and perfectly matched our tech stack."
+    },
+    {
+      name: "Sarah Johnson",
+      role: "VP of Engineering, HealthPlus",
+      image: avatar2,
+      quote: "The quality of talent is unmatched. We tried other agencies, but IITC's vetting process is truly in a league of its own. Highly recommended."
+    },
+    {
+      name: "David Miller",
+      role: "Founder, ScaleUp Inc",
+      image: avatar3,
+      quote: "Scaling our team from 5 to 50 engineers was a nightmare until we partnered with IITC. They are now an integral part of our growth strategy."
+    }
+  ];
 
   return (
     <Layout>
@@ -71,22 +96,28 @@ export default function Home() {
       {/* Value Props */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Engineering Excellence as a Service</h2>
+            <p className="text-muted-foreground text-lg">
+              We solve the biggest challenges in tech hiring: speed, quality, and retention.
+            </p>
+          </div>
           <div className="grid md:grid-cols-3 gap-12">
             {[
               {
                 icon: <Code2 className="h-8 w-8 text-primary" />,
                 title: "Vetted Excellence",
-                desc: "Every candidate passes rigorous technical assessments and behavioral interviews."
+                desc: "Every candidate passes rigorous technical assessments and behavioral interviews. Only the top 1% make the cut."
               },
               {
                 icon: <Clock className="h-8 w-8 text-primary" />,
                 title: "Speed to Hire",
-                desc: "Get shortlisted candidates within 48 hours and start your project immediately."
+                desc: "Get shortlisted candidates within 48 hours and start your project immediately. No more months of searching."
               },
               {
                 icon: <Users className="h-8 w-8 text-primary" />,
                 title: "Seamless Integration",
-                desc: "Developers who communicate effectively and integrate into your existing workflows."
+                desc: "Developers who communicate effectively, understand product ownership, and integrate into your existing workflows."
               }
             ].map((feature, i) => (
               <motion.div 
@@ -105,6 +136,76 @@ export default function Home() {
                   {feature.desc}
                 </p>
               </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-24 bg-slate-50 border-t border-border">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-block px-3 py-1 bg-secondary/20 text-secondary-foreground rounded-full text-sm font-bold mb-4">The Process</div>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">How We Connect You With Talent</h2>
+            <p className="text-muted-foreground text-lg">
+              Simple, transparent, and efficient. We handle the heavy lifting so you can focus on building.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 relative">
+            <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-primary/10 via-primary/40 to-primary/10 -z-10"></div>
+            
+            {[
+              {
+                step: "01",
+                title: "Define Your Needs",
+                desc: "Tell us about your tech stack, team culture, and project requirements via a quick consultation."
+              },
+              {
+                step: "02",
+                title: "Get Matched",
+                desc: "We curate a list of pre-vetted candidates who match your exact needs within 48 hours."
+              },
+              {
+                step: "03",
+                title: "Start Building",
+                desc: "Interview your favorites and onboard them. Risk-free trial included with every hire."
+              }
+            ].map((step, i) => (
+              <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-border relative">
+                <div className="text-5xl font-bold text-slate-100 absolute top-4 right-4">{step.step}</div>
+                <div className="h-12 w-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl mb-6 relative z-10">
+                  {i + 1}
+                </div>
+                <h3 className="text-xl font-bold mb-3 relative z-10">{step.title}</h3>
+                <p className="text-muted-foreground relative z-10">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-center mb-16">What Founders & CTOs Say</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((t, i) => (
+              <Card key={i} className="border-none shadow-lg bg-slate-50">
+                <CardContent className="p-8">
+                  <div className="flex gap-1 mb-4 text-secondary">
+                    {[1,2,3,4,5].map(s => <Star key={s} fill="currentColor" className="h-4 w-4" />)}
+                  </div>
+                  <p className="text-foreground/80 italic mb-6 leading-relaxed">"{t.quote}"</p>
+                  <div className="flex items-center gap-4">
+                    <img src={t.image} alt={t.name} className="h-12 w-12 rounded-full object-cover border-2 border-primary/20" />
+                    <div>
+                      <div className="font-bold text-sm">{t.name}</div>
+                      <div className="text-xs text-muted-foreground">{t.role}</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>

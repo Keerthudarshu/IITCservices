@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, HelpCircle } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -17,6 +18,13 @@ export default function Contact() {
       description: "Thank you for contacting IITC Services. We will get back to you shortly.",
     });
   };
+
+  const faqs = [
+    { q: "How quickly can I hire a developer?", a: "We typically present shortlisted candidates within 48 hours. Once you interview and select a candidate, they can start immediately." },
+    { q: "What is your pricing model?", a: "We operate on a transparent fixed monthly rate for contract staff, or a one-time success fee for direct hires. No hidden costs." },
+    { q: "Do you offer a trial period?", a: "Yes! Every engagement comes with a risk-free trial period (typically 2 weeks). If you're not satisfied, you don't pay." },
+    { q: "Where are your developers located?", a: "We have a global network of talent, primarily based in top tech hubs across India, Eastern Europe, and Latin America, ensuring timezone overlap." },
+  ];
 
   return (
     <Layout>
@@ -40,7 +48,7 @@ export default function Contact() {
 
       <section className="py-20 -mt-10">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8 mb-20">
             {/* Contact Info */}
             <div className="lg:col-span-1 space-y-6">
               {[
@@ -61,6 +69,14 @@ export default function Contact() {
                   </CardContent>
                 </Card>
               ))}
+
+              <div className="bg-slate-900 text-slate-100 p-6 rounded-2xl mt-8">
+                <h4 className="font-bold text-lg mb-2 flex items-center gap-2">
+                  <MessageCircle className="h-5 w-5 text-secondary" /> Live Chat
+                </h4>
+                <p className="text-slate-400 text-sm mb-4">Available 24/7 for urgent staffing requests.</p>
+                <Button variant="secondary" size="sm" className="w-full font-bold">Start Chat</Button>
+              </div>
             </div>
 
             {/* Contact Form */}
@@ -93,6 +109,25 @@ export default function Contact() {
                 </form>
               </CardContent>
             </Card>
+          </div>
+
+          {/* FAQ Section */}
+          <div className="max-w-3xl mx-auto">
+             <div className="text-center mb-10">
+               <h2 className="text-3xl font-heading font-bold mb-4">Frequently Asked Questions</h2>
+               <p className="text-muted-foreground">Everything you need to know about working with us.</p>
+             </div>
+             
+             <Accordion type="single" collapsible className="w-full">
+               {faqs.map((faq, i) => (
+                 <AccordionItem key={i} value={`item-${i}`}>
+                   <AccordionTrigger className="text-left font-medium text-lg">{faq.q}</AccordionTrigger>
+                   <AccordionContent className="text-muted-foreground text-base leading-relaxed">
+                     {faq.a}
+                   </AccordionContent>
+                 </AccordionItem>
+               ))}
+             </Accordion>
           </div>
         </div>
       </section>

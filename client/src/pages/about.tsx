@@ -1,7 +1,8 @@
 import Layout from "@/components/layout";
 import { motion } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Code2, Lock, TrendingUp, Clock, AlertCircle } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Code2, Lock, TrendingUp, Clock, AlertCircle, Users, Target, Heart, Globe2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import teamImg from "@assets/generated_images/modern_tech_team_meeting.png";
 
 export default function About() {
   const qualitySteps = [
@@ -46,6 +47,13 @@ export default function About() {
 
   const brands = ["DBS", "Jio", "Swiggy", "Lenskart", "Jupiter", "BlogVault"];
 
+  const values = [
+    { title: "Excellence", desc: "We don't settle for 'good enough'. We aim for 'world-class'.", icon: <Target /> },
+    { title: "Integrity", desc: "Honesty in every interaction. If we can't do it, we say so.", icon: <ShieldCheck /> },
+    { title: "People First", desc: "Technology is our business, but people are our core.", icon: <Heart /> },
+    { title: "Innovation", desc: "Always learning, always adapting to the latest tech.", icon: <Globe2 /> },
+  ];
+
   return (
     <Layout>
       <div className="bg-primary/5 py-16 md:py-24">
@@ -63,8 +71,55 @@ export default function About() {
         </div>
       </div>
 
+      {/* Our Story / Mission */}
+      <section className="py-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+             <div>
+               <h2 className="text-3xl font-heading font-bold mb-6">Our Mission</h2>
+               <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+                 <p>
+                   Founded in 2018, IITC Services began with a simple observation: <strong>Hiring great developers is incredibly hard, but it shouldn't be.</strong>
+                 </p>
+                 <p>
+                   We noticed that traditional staffing agencies didn't understand code. They matched keywords on resumes without understanding the context. We set out to change that.
+                 </p>
+                 <p>
+                   Today, we are a team of engineers, recruiters, and problem solvers dedicated to connecting the world's best companies with the world's best tech talent. We believe that the right person in the right role can change the trajectory of a company.
+                 </p>
+               </div>
+             </div>
+             <div className="relative">
+               <div className="absolute -inset-4 bg-primary/10 rounded-3xl transform rotate-3"></div>
+               <img src={teamImg} alt="IITC Team" className="relative rounded-2xl shadow-xl w-full object-cover h-[400px]" />
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="py-20 bg-slate-900 text-slate-100">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-heading font-bold mb-4">Our Core Values</h2>
+            <p className="text-slate-400">The principles that guide every placement we make.</p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-8">
+            {values.map((v, i) => (
+              <div key={i} className="text-center p-6 bg-slate-800 rounded-xl border border-slate-700">
+                <div className="h-12 w-12 mx-auto bg-primary/20 text-primary rounded-full flex items-center justify-center mb-4">
+                  {v.icon}
+                </div>
+                <h3 className="text-xl font-bold mb-2">{v.title}</h3>
+                <p className="text-slate-400 text-sm">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Trusted By Section */}
-      <section className="py-16 border-b border-border">
+      <section className="py-16 border-b border-border bg-slate-50">
         <div className="container mx-auto px-4 text-center">
           <h3 className="text-xl font-bold mb-8 text-muted-foreground">Trusted by Fast-Growing Brands</h3>
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
