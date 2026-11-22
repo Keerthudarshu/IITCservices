@@ -37,79 +37,76 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
-  
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 }
 
 :root {
-  /* Modern Tech Purple & Gold Theme */
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
+  /* Contemporary Studio Palette: Subtle Ice-Blue Canvas (#F0F7FF), Executive Navy (#0B1D30), Sapphire (#2563EB), Precision Teal (#0D9488) */
+  --background: 210 50% 98%; /* #F8FAFC */
+  --foreground: 222 47% 11%; /* #0F172A */
 
+  /* Cards & Surface: Crisp Pure White with Glass Borders */
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
 
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
 
-  /* Vibrant Purple */
-  --primary: 262 83% 58%;
+  /* Primary: Executive Deep Navy #0B1D30 */
+  --primary: 212 63% 12%;
   --primary-foreground: 210 40% 98%;
 
-  /* Golden Yellow for CTAs/Accents */
-  --secondary: 45 93% 58%;
-  --secondary-foreground: 222 47% 11%;
+  /* Secondary: Corporate Sapphire #2563EB */
+  --secondary: 221 83% 53%;
+  --secondary-foreground: 0 0% 100%;
 
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  /* Muted Grays */
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 35%;
 
-  --accent: 262 83% 97%;
-  --accent-foreground: 262 83% 58%;
+  /* Accent: Precision Teal #0D9488 */
+  --accent: 173 80% 32%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 262 83% 58%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
 }
 
 .dark {
-  --background: 222.2 84% 4.9%;
+  --background: 212 63% 8%;
   --foreground: 210 40% 98%;
 
-  --card: 222.2 84% 4.9%;
+  --card: 212 50% 12%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222.2 84% 4.9%;
+  --popover: 212 50% 12%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 262 83% 58%;
+  --primary: 212 63% 16%;
   --primary-foreground: 210 40% 98%;
 
-  --secondary: 45 93% 58%;
-  --secondary-foreground: 222 47% 11%;
+  --secondary: 221 83% 53%;
+  --secondary-foreground: 0 0% 100%;
 
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --muted: 215 28% 18%;
+  --muted-foreground: 215 20% 65%;
 
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
+  --accent: 173 80% 36%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 262 83% 58%;
+  --border: 215 28% 22%;
+  --input: 215 28% 22%;
+  --ring: 221 83% 53%;
 }
 
 @layer base {
@@ -117,9 +114,175 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-[#F8FAFC] text-[#0F172A];
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold tracking-tight;
+    @apply font-heading font-bold tracking-tight text-[#0B1D30];
   }
+}
+
+/* ========================================================
+   SUBTLE RADIAL MESH GRADIENT CANVAS SYSTEM
+   ======================================================== */
+
+/* Studio Mesh Background: Ice-Blue (#F0F7FF) + Delicate Slate Wash */
+.bg-mesh-canvas {
+  background-color: #F8FAFC;
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(224, 242, 254, 0.65) 0px, transparent 45%),
+    radial-gradient(at 85% 10%, rgba(240, 247, 255, 0.85) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(241, 245, 249, 0.6) 0px, transparent 60%),
+    radial-gradient(at 80% 85%, rgba(224, 242, 254, 0.5) 0px, transparent 50%),
+    radial-gradient(at 10% 90%, rgba(236, 253, 245, 0.4) 0px, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Hero Section Delicate Studio Mesh */
+.bg-hero-mesh {
+  background-color: #F8FAFC;
+  background-image: 
+    radial-gradient(ellipse at 80% 0%, rgba(224, 242, 254, 0.8) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 30%, rgba(240, 247, 255, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(241, 245, 249, 0.5) 0%, transparent 60%);
+}
+
+/* Soft Ice-Blue Section Gradient */
+.bg-ice-gradient {
+  background: linear-gradient(180deg, #F0F7FF 0%, #F8FAFC 100%);
+}
+
+.bg-ice-slate {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F0F7FF 50%, #F8FAFC 100%);
+}
+
+/* Subtle Architectural Grid Overlay */
+.bg-subtle-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+}
+
+/* 3D Perspective & Elevation Framework */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* 3D Isometric Command Card */
+.card-3d-command {
+  transform: perspective(1200px) rotateX(6deg) rotateY(-8deg) rotateZ(1deg);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    -15px 25px 50px -10px rgba(11, 29, 48, 0.15),
+    0 20px 30px -10px rgba(37, 99, 235, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.card-3d-command:hover {
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(-8px);
+  box-shadow: 
+    0 30px 60px -12px rgba(11, 29, 48, 0.2),
+    0 0 0 1px rgba(37, 99, 235, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* 3D Floating Tilt Cards */
+.card-3d-tilt {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 10px 25px -5px rgba(15, 23, 42, 0.05),
+    0 8px 10px -6px rgba(15, 23, 42, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.card-3d-tilt:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 
+    0 25px 40px -10px rgba(11, 29, 48, 0.12),
+    0 12px 20px -5px rgba(37, 99, 235, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Realistic Glassmorphic 3D Surface */
+.glass-3d-surface {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 247, 255, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 
+    0 20px 40px -15px rgba(11, 29, 48, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* 3D Embossed Icon Container */
+.icon-3d-embossed {
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    0 4px 8px -2px rgba(11, 29, 48, 0.08),
+    0 2px 4px -1px rgba(11, 29, 48, 0.04);
+}
+
+/* Shimmer Light Reflection */
+@keyframes shimmer3d {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(200%) rotate(45deg); }
+}
+
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  pointer-events: none;
+  animation: shimmer3d 6s infinite;
+}
+
+/* Enterprise Palette Utility Classes */
+.bg-navy-900 {
+  background-color: #0B1D30;
+}
+
+.text-navy-900 {
+  color: #0B1D30;
+}
+
+.bg-pro-blue {
+  background-color: #2563EB;
+}
+
+.text-pro-blue {
+  color: #2563EB;
+}
+
+.bg-accent-teal {
+  background-color: #0D9488;
+}
+
+.text-accent-teal {
+  color: #0D9488;
+}
+
+.bg-canvas-subtle {
+  background-color: #F8FAFC;
 }
