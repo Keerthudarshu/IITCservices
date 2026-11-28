@@ -36,14 +36,19 @@ export default function Jobs() {
       const res = await fetch(`/api/jobs?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
-        setJobs(data);
+        setJobs(Array.isArray(data) ? data : []);
+      } else {
+        setJobs([]);
       }
     } catch (err) {
       console.error("Error loading jobs", err);
+      setJobs([]);
     } finally {
       setLoading(false);
     }
   };
+
+  const safeJobs = Array.isArray(jobs) ? jobs : [];
 
   useEffect(() => {
     fetchJobs();
@@ -175,7 +180,7 @@ export default function Jobs() {
           
           <div className="flex items-center justify-between mb-6">
             <span className="text-sm font-semibold text-slate-600">
-              Showing <strong className="text-[#0B1D30]">{jobs.length}</strong> verified vacancies
+              Showing <strong className="text-[#0B1D30]">{safeJobs.length}</strong> verified vacancies
             </span>
             <Link href="/for-job-seekers" className="text-xs text-[#2563EB] font-bold hover:underline">
               Don't see your specific role? Register for future openings →
@@ -184,7 +189,7 @@ export default function Jobs() {
 
           {loading ? (
             <div className="py-20 text-center text-slate-400">Loading verified openings...</div>
-          ) : jobs.length === 0 ? (
+          ) : safeJobs.length === 0 ? (
             <div className="p-12 text-center bg-white/95 backdrop-blur-xs border border-slate-200/90 rounded-xl space-y-3 card-3d-tilt shadow-xs">
               <AlertCircle className="h-8 w-8 text-slate-400 mx-auto" />
               <h3 className="font-bold text-lg text-[#0B1D30]">No vacancies match your active filters</h3>
@@ -201,7 +206,7 @@ export default function Jobs() {
             </div>
           ) : (
             <div className="space-y-4">
-              {jobs.map((job) => (
+              {safeJobs.map((job) => (
                 <Card 
                   key={job.id} 
                   className="border border-slate-200/90 hover:border-[#2563EB] shadow-xs hover:shadow-md transition-all bg-white/95 backdrop-blur-xs card-3d-tilt"

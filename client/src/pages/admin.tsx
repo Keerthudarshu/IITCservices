@@ -41,6 +41,11 @@ export default function AdminDashboard() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // Safe Array Wrappers to guarantee .map and .filter never fail even if API returns error objects
+  const safeInquiries = Array.isArray(inquiries) ? inquiries : [];
+  const safeCandidates = Array.isArray(candidates) ? candidates : [];
+  const safeJobs = Array.isArray(jobs) ? jobs : [];
+
   // Filters
   const [inquirySearch, setInquirySearch] = useState("");
   const [inquiryStatus, setInquiryStatus] = useState("all");
@@ -76,22 +81,45 @@ export default function AdminDashboard() {
     try {
       // 1. Metrics
       const mRes = await fetch("/api/admin/metrics");
-      if (mRes.ok) setMetrics(await mRes.json());
+      if (mRes.ok) {
+        const mData = await mRes.json();
+        if (mData && typeof mData === "object" && typeof mData.totalInquiries === "number") {
+          setMetrics(mData);
+        }
+      }
 
       // 2. Inquiries
       const inqRes = await fetch(`/api/employer-inquiries?status=${inquiryStatus}&search=${encodeURIComponent(inquirySearch)}`);
-      if (inqRes.ok) setInquiries(await inqRes.json());
+      if (inqRes.ok) {
+        const inqData = await inqRes.json();
+        setInquiries(Array.isArray(inqData) ? inqData : []);
+      } else {
+        setInquiries([]);
+      }
 
       // 3. Candidates
       const candRes = await fetch(`/api/candidates?status=${candidateStatus}&search=${encodeURIComponent(candidateSearch)}`);
-      if (candRes.ok) setCandidates(await candRes.json());
+      if (candRes.ok) {
+        const candData = await candRes.json();
+        setCandidates(Array.isArray(candData) ? candData : []);
+      } else {
+        setCandidates([]);
+      }
 
       // 4. Jobs
       const jobsRes = await fetch("/api/jobs?status=all");
-      if (jobsRes.ok) setJobs(await jobsRes.json());
+      if (jobsRes.ok) {
+        const jobsData = await jobsRes.json();
+        setJobs(Array.isArray(jobsData) ? jobsData : []);
+      } else {
+        setJobs([]);
+      }
 
     } catch (err) {
       console.error("Failed to load dashboard data", err);
+      setInquiries([]);
+      setCandidates([]);
+      setJobs([]);
     } finally {
       setLoading(false);
     }
@@ -336,14 +364,14 @@ export default function AdminDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {inquiries.length === 0 ? (
+                      {safeInquiries.length === 0 ? (
                         <tr>
                           <td colSpan={8} className="p-8 text-center text-slate-400">
                             No employer inquiries found.
                           </td>
                         </tr>
                       ) : (
-                        inquiries.map((inq) => (
+                        safeInquiries.map((inq) => (
                           <tr key={inq.id} className="hover:bg-slate-50 transition-colors">
                             <td className="p-3.5 font-mono font-bold text-[#2563EB]">{inq.referenceNo}</td>
                             <td className="p-3.5 font-semibold text-slate-800">{inq.companyName}</td>
@@ -428,14 +456,14 @@ export default function AdminDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {candidates.length === 0 ? (
+                      {safeCandidates.length === 0 ? (
                         <tr>
                           <td colSpan={8} className="p-8 text-center text-slate-400">
                             No candidate applications found.
                           </td>
                         </tr>
                       ) : (
-                        candidates.map((cand) => (
+                        safeCandidates.map((cand) => (
                           <tr key={cand.id} className="hover:bg-slate-50 transition-colors">
                             <td className="p-3.5 font-mono font-bold text-[#0F766E]">{cand.applicationNo}</td>
                             <td className="p-3.5 font-semibold text-slate-800">{cand.fullName}</td>
@@ -498,7 +526,14 @@ export default function AdminDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {jobs.map((job) => (
+                      {safeJobs.length === 0 ? (
+                        <tr>
+                          <td colSpan={7} className="p-8 text-center text-slate-400">
+                            No job vacancies found.
+                          </td>
+                        </tr>
+                      ) : (
+                        safeJobs.map((job) => (
                         <tr key={job.id} className="hover:bg-slate-50 transition-colors">
                           <td className="p-3.5 font-mono font-bold text-slate-600">{job.jobCode}</td>
                           <td className="p-3.5 font-semibold text-slate-800">{job.title}</td>
@@ -518,7 +553,8 @@ export default function AdminDashboard() {
                             </Link>
                           </td>
                         </tr>
-                      ))}
+                      ))
+                    )}
                     </tbody>
                   </table>
                 </CardContent>
