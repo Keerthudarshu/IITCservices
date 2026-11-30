@@ -240,11 +240,11 @@ export default function AdminDashboard() {
 
   return (
     <Layout>
-      <div className="bg-transparent min-h-screen py-10">
-        <div className="container mx-auto px-4 md:px-6 space-y-8">
+      <div className="bg-transparent min-h-screen py-8 sm:py-10 w-full max-w-full overflow-x-hidden">
+        <div className="container mx-auto px-4 md:px-6 space-y-8 max-w-7xl w-full min-w-0">
           
           {/* Top Bar */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/95 backdrop-blur-xs p-6 rounded-xl border border-slate-200/90 shadow-xs card-3d-tilt">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/95 backdrop-blur-xs p-6 rounded-xl border border-slate-200/90 shadow-xs card-3d-tilt w-full min-w-0">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                 Administrative Management
@@ -272,7 +272,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Metric KPI Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3 w-full min-w-0">
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
               <span className="text-[11px] font-bold text-slate-500 block uppercase">Total Inquiries</span>
               <span className="text-2xl font-black text-[#102A43]">{metrics.totalInquiries}</span>
@@ -304,34 +304,36 @@ export default function AdminDashboard() {
           </div>
 
           {/* Main Operational Tabs */}
-          <Tabs defaultValue="inquiries" className="space-y-6">
-            <TabsList className="bg-white p-1 rounded-xl border border-slate-200">
-              <TabsTrigger value="inquiries" className="text-xs font-semibold px-4 py-2">
-                Employer Inquiries ({inquiries.length})
-              </TabsTrigger>
-              <TabsTrigger value="candidates" className="text-xs font-semibold px-4 py-2">
-                Candidate Profiles ({candidates.length})
-              </TabsTrigger>
-              <TabsTrigger value="jobs" className="text-xs font-semibold px-4 py-2">
-                Job Postings ({jobs.length})
-              </TabsTrigger>
-            </TabsList>
+          <Tabs defaultValue="inquiries" className="space-y-6 w-full min-w-0">
+            <div className="overflow-x-auto pb-1 max-w-full">
+              <TabsList className="bg-white p-1 rounded-xl border border-slate-200 inline-flex min-w-max">
+                <TabsTrigger value="inquiries" className="text-xs font-semibold px-4 py-2">
+                  Employer Inquiries ({safeInquiries.length})
+                </TabsTrigger>
+                <TabsTrigger value="candidates" className="text-xs font-semibold px-4 py-2">
+                  Candidate Profiles ({safeCandidates.length})
+                </TabsTrigger>
+                <TabsTrigger value="jobs" className="text-xs font-semibold px-4 py-2">
+                  Job Postings ({safeJobs.length})
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* TAB 1: EMPLOYER INQUIRIES */}
-            <TabsContent value="inquiries" className="space-y-4">
-              <Card className="border border-slate-200">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="relative w-full sm:w-72">
+            <TabsContent value="inquiries" className="space-y-4 w-full min-w-0">
+              <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full min-w-0">
+                  <div className="relative w-full sm:w-72 min-w-0">
                     <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                     <Input 
                       placeholder="Search company, ref, role..." 
                       value={inquirySearch}
                       onChange={(e) => setInquirySearch(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && loadAllData()}
-                      className="pl-9 h-8 text-xs bg-white"
+                      className="pl-9 h-8 text-xs bg-white w-full"
                     />
                   </div>
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end">
                     <span className="text-xs text-slate-500">Status:</span>
                     <Select value={inquiryStatus} onValueChange={setInquiryStatus}>
                       <SelectTrigger className="h-8 text-xs w-36 bg-white">
@@ -349,8 +351,8 @@ export default function AdminDashboard() {
                   </div>
                 </CardHeader>
                 
-                <CardContent className="p-0 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                <CardContent className="p-0 overflow-x-auto w-full min-w-0">
+                  <table className="w-full text-left text-xs min-w-[760px]">
                     <thead className="bg-slate-100/75 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                       <tr>
                         <th className="p-3.5">Ref No</th>
@@ -409,20 +411,20 @@ export default function AdminDashboard() {
             </TabsContent>
 
             {/* TAB 2: CANDIDATE PROFILES */}
-            <TabsContent value="candidates" className="space-y-4">
-              <Card className="border border-slate-200">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="relative w-full sm:w-72">
+            <TabsContent value="candidates" className="space-y-4 w-full min-w-0">
+              <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full min-w-0">
+                  <div className="relative w-full sm:w-72 min-w-0">
                     <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                     <Input 
                       placeholder="Search name, skill, designation..." 
                       value={candidateSearch}
                       onChange={(e) => setCandidateSearch(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && loadAllData()}
-                      className="pl-9 h-8 text-xs bg-white"
+                      className="pl-9 h-8 text-xs bg-white w-full"
                     />
                   </div>
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end">
                     <span className="text-xs text-slate-500">Status:</span>
                     <Select value={candidateStatus} onValueChange={setCandidateStatus}>
                       <SelectTrigger className="h-8 text-xs w-36 bg-white">
@@ -441,8 +443,8 @@ export default function AdminDashboard() {
                   </div>
                 </CardHeader>
 
-                <CardContent className="p-0 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                <CardContent className="p-0 overflow-x-auto w-full min-w-0">
+                  <table className="w-full text-left text-xs min-w-[780px]">
                     <thead className="bg-slate-100/75 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                       <tr>
                         <th className="p-3.5">Application No</th>
@@ -501,9 +503,9 @@ export default function AdminDashboard() {
             </TabsContent>
 
             {/* TAB 3: JOB OPENINGS CRUD */}
-            <TabsContent value="jobs" className="space-y-4">
-              <Card className="border border-slate-200">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+            <TabsContent value="jobs" className="space-y-4 w-full min-w-0">
+              <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between w-full min-w-0">
                   <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Published Vacancies Directory
                   </span>
@@ -512,8 +514,8 @@ export default function AdminDashboard() {
                   </Button>
                 </CardHeader>
 
-                <CardContent className="p-0 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                <CardContent className="p-0 overflow-x-auto w-full min-w-0">
+                  <table className="w-full text-left text-xs min-w-[720px]">
                     <thead className="bg-slate-100/75 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                       <tr>
                         <th className="p-3.5">Job Code</th>

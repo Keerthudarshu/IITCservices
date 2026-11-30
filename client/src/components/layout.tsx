@@ -31,7 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-mesh-canvas text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-mesh-canvas text-slate-900 flex flex-col font-sans w-full max-w-full overflow-x-hidden">
       
       {/* 1. Official Candidate Protection & Anti-Fraud Notice Bar */}
       <aside aria-label="Official Compliance Advisory" className="bg-[#0B1D30] text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
@@ -165,7 +165,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* 3. Main Content Container */}
-      <main className="flex-grow">
+      <main className="flex-grow w-full max-w-full overflow-x-hidden">
         {children}
       </main>
 

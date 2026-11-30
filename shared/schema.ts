@@ -103,13 +103,13 @@ export const jobs = pgTable("jobs", {
 });
 
 export const insertJobSchema = createInsertSchema(jobs, {
-  title: z.string().min(3, "Job title is required"),
+  title: z.string().min(2, "Job title is required"),
   department: z.string().min(2, "Department is required"),
   industry: z.string().min(2, "Industry is required"),
   category: z.string().min(2, "Workforce category is required"),
   location: z.string().min(2, "Location is required"),
-  description: z.string().min(30, "Detailed description is required"),
-  requirements: z.string().min(10, "Job requirements are required"),
+  description: z.string().min(10, "Job description must be at least 10 characters"),
+  requirements: z.string().min(5, "Job requirements are required"),
   skills: z.string().min(2, "Key skills are required"),
 }).omit({
   id: true,

@@ -20,60 +20,25 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: false, limit: "10mb" }));
 
-// 3. Robust URL Normalization for Vercel Serverless Function Routing
+// 3. Safe URL Normalization for Vercel Serverless Function Routing
+// Never mutate req.query directly as @vercel/node makes req.query a read-only getter
 app.use((req, _res, next) => {
-  // Scenario A: Path passed via query string rewrite: /api?path=admin/metrics
-  if (req.query && req.query.path) {
-    const rawPath = String(req.query.path);
-    delete req.query.path;
-    
-    // Reconstruct remaining query parameters (e.g. ?status=all&search=)
-    const q = new URLSearchParams();
-    for (const [k, v] of Object.entries(req.query)) {
-      if (v !== undefined) {
-        if (Array.isArray(v)) {
-          v.forEach(val => q.append(k, String(val)));
-        } else {
-          q.append(k, String(v));
-        }
-      }
-    }
-    const qs = q.toString();
-    const cleanSubpath = rawPath.replace(/^\/+/, "");
-    req.url = `/api/${cleanSubpath}${qs ? `?${qs}` : ""}`;
-  }
-  // Scenario B: Path passed via Vercel dynamic slug: req.query.slug = ['jobs'] or ['admin', 'metrics']
-  else if (req.query && req.query.slug) {
-    const slugArr = Array.isArray(req.query.slug) ? req.query.slug : [req.query.slug];
-    delete req.query.slug;
-    
-    const q = new URLSearchParams();
-    for (const [k, v] of Object.entries(req.query)) {
-      if (v !== undefined) {
-        if (Array.isArray(v)) {
-          v.forEach(val => q.append(k, String(val)));
-        } else {
-          q.append(k, String(v));
-        }
-      }
-    }
-    const qs = q.toString();
-    const subpath = slugArr.map(s => String(s)).join("/");
-    req.url = `/api/${subpath}${qs ? `?${qs}` : ""}`;
-  }
-  // Scenario C: Path passed via x-matched-path header by Vercel Edge
-  else if (req.headers["x-matched-path"]) {
-    const matched = String(req.headers["x-matched-path"]);
-    if (matched.startsWith("/api/")) {
-      const qs = req.url.includes("?") ? `?${req.url.split("?")[1]}` : "";
-      req.url = `${matched}${qs}`;
-    }
-  }
-  // Scenario D: Path does not start with /api (e.g. /jobs)
-  else if (!req.url.startsWith("/api")) {
-    req.url = `/api${req.url.startsWith("/") ? "" : "/"}${req.url}`;
-  }
+  try {
+    const rawUrl = req.url || "/";
+    const pathParam = req.query && typeof req.query.path === "string" ? req.query.path : undefined;
 
+    if (pathParam) {
+      const cleanSubpath = pathParam.replace(/^\/+/, "");
+      const urlObj = new URL(rawUrl, "http://localhost");
+      urlObj.searchParams.delete("path");
+      const qs = urlObj.searchParams.toString();
+      req.url = `/api/${cleanSubpath}${qs ? `?${qs}` : ""}`;
+    } else if (!req.url.startsWith("/api")) {
+      req.url = `/api${req.url.startsWith("/") ? "" : "/"}${req.url}`;
+    }
+  } catch (err) {
+    console.error("URL Normalization Error:", err);
+  }
   next();
 });
 
