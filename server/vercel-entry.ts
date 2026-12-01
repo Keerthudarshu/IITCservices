@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from "express";
-import { registerRoutes } from "../server/routes";
+import { registerRoutes } from "./routes";
 import { createServer } from "http";
 
 const app = express();
@@ -25,16 +25,23 @@ app.use(express.urlencoded({ extended: false, limit: "10mb" }));
 app.use((req, _res, next) => {
   try {
     const rawUrl = req.url || "/";
-    const pathParam = req.query && typeof req.query.path === "string" ? req.query.path : undefined;
+    const urlObj = new URL(rawUrl, "http://localhost");
+    const rawPathFromQuery = req.query?.path ?? urlObj.searchParams.get("path");
+    const pathParam = Array.isArray(rawPathFromQuery)
+      ? String(rawPathFromQuery[0])
+      : typeof rawPathFromQuery === "string"
+        ? rawPathFromQuery
+        : undefined;
 
     if (pathParam) {
       const cleanSubpath = pathParam.replace(/^\/+/, "");
-      const urlObj = new URL(rawUrl, "http://localhost");
       urlObj.searchParams.delete("path");
       const qs = urlObj.searchParams.toString();
       req.url = `/api/${cleanSubpath}${qs ? `?${qs}` : ""}`;
-    } else if (!req.url.startsWith("/api")) {
-      req.url = `/api${req.url.startsWith("/") ? "" : "/"}${req.url}`;
+    } else if (!urlObj.pathname.startsWith("/api")) {
+      const cleanPath = urlObj.pathname.replace(/^\/+/, "");
+      const qs = urlObj.searchParams.toString();
+      req.url = `/api${cleanPath ? `/${cleanPath}` : ""}${qs ? `?${qs}` : ""}`;
     }
   } catch (err) {
     console.error("URL Normalization Error:", err);
@@ -43,7 +50,7 @@ app.use((req, _res, next) => {
 });
 
 // 4. Root API Health Check
-app.get("/api", (_req: Request, res: Response) => {
+app.get(["/api", "/api/"], (_req: Request, res: Response) => {
   res.json({
     status: "healthy",
     service: "International IT Consultant Enterprise API",
@@ -52,19 +59,19 @@ app.get("/api", (_req: Request, res: Response) => {
       "/api/jobs",
       "/api/employer-inquiries",
       "/api/candidates",
-      "/api/admin/metrics"
-    ]
+      "/api/admin/metrics",
+    ],
   });
 });
 
 // 5. Register All Application Routes
 registerRoutes(httpServer, app);
 
-// 6. Final Catch-All 404 (Guarantees response is ALWAYS ended, preventing Vercel function timeout)
+// 6. Final Catch-All 404 (Guarantees response is ALWAYS ended)
 app.use((req: Request, res: Response) => {
   res.status(404).json({
     message: `API route not found: ${req.method} ${req.url}`,
-    path: req.url
+    path: req.url,
   });
 });
 
@@ -73,7 +80,7 @@ app.use((err: any, _req: Request, res: Response, _next: any) => {
   console.error("Vercel Serverless Error:", err);
   res.status(err.status || 500).json({
     message: err.message || "Internal Server Error",
-    error: process.env.NODE_ENV === "production" ? undefined : String(err)
+    error: process.env.NODE_ENV === "production" ? undefined : String(err),
   });
 });
 

@@ -195,13 +195,36 @@ export default function AdminDashboard() {
       if (res.ok) {
         toast({ title: "Job Opening Published", description: "New vacancy is now live" });
         setIsJobModalOpen(false);
+        setJobFormData({
+          title: "",
+          department: "",
+          industry: "Information Technology",
+          category: "White-Collar",
+          location: "",
+          workMode: "Hybrid",
+          employmentType: "Full-Time Permanent",
+          experienceLevel: "3-5 Years",
+          salaryRange: "Competitive",
+          description: "",
+          responsibilities: "",
+          requirements: "",
+          skills: "",
+          status: "published",
+        });
         loadAllData();
       } else {
-        const err = await res.json();
-        toast({ title: "Error", description: err.message, variant: "destructive" });
+        const text = await res.text();
+        let message = `Request failed (${res.status})`;
+        try {
+          const parsed = JSON.parse(text);
+          if (parsed?.message) message = parsed.message;
+        } catch {
+          if (text) message = text.slice(0, 140);
+        }
+        toast({ title: "Error", description: message, variant: "destructive" });
       }
     } catch (err) {
-      toast({ title: "Submission Failed", variant: "destructive" });
+      toast({ title: "Submission Failed", description: "Unable to reach server API.", variant: "destructive" });
     }
   };
 
@@ -240,16 +263,16 @@ export default function AdminDashboard() {
 
   return (
     <Layout>
-      <div className="bg-transparent min-h-screen py-8 sm:py-10 w-full max-w-full overflow-x-hidden">
+      <div className="bg-transparent min-h-screen py-8 sm:py-10 w-full max-w-full overflow-x-clip">
         <div className="container mx-auto px-4 md:px-6 space-y-8 max-w-7xl w-full min-w-0">
           
           {/* Top Bar */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/95 backdrop-blur-xs p-6 rounded-xl border border-slate-200/90 shadow-xs card-3d-tilt w-full min-w-0">
-            <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white/95 backdrop-blur-xs p-5 sm:p-6 rounded-xl border border-slate-200/90 shadow-xs w-full min-w-0">
+            <div className="min-w-0">
               <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                 Administrative Management
               </span>
-              <h1 className="text-2xl font-bold text-[#0B1D30]">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#0B1D30]">
                 Recruitment Operations Dashboard
               </h1>
               <p className="text-xs text-slate-500">
@@ -257,7 +280,7 @@ export default function AdminDashboard() {
               </p>
             </div>
             
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Button size="sm" variant="outline" onClick={loadAllData} className="text-xs h-9">
                 <RefreshCw className="h-3.5 w-3.5 mr-1" /> Refresh
               </Button>
@@ -273,31 +296,31 @@ export default function AdminDashboard() {
 
           {/* Metric KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3 w-full min-w-0">
-            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-slate-500 block uppercase">Total Inquiries</span>
               <span className="text-2xl font-black text-[#102A43]">{metrics.totalInquiries}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-blue-200 bg-blue-50/30 shadow-xs">
+            <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/40 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-blue-700 block uppercase">New Requests</span>
               <span className="text-2xl font-black text-[#2563EB]">{metrics.newInquiries}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-slate-500 block uppercase">Active Jobs</span>
               <span className="text-2xl font-black text-[#102A43]">{metrics.activeJobs}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-slate-500 block uppercase">Candidate Profiles</span>
               <span className="text-2xl font-black text-[#102A43]">{metrics.totalApplications}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-teal-200 bg-teal-50/30 shadow-xs">
+            <div className="p-4 rounded-xl border border-teal-200 bg-teal-50/40 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-[#0F766E] block uppercase">Shortlisted</span>
               <span className="text-2xl font-black text-[#0F766E]">{metrics.shortlistedCandidates}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-purple-200 bg-purple-50/30 shadow-xs">
+            <div className="p-4 rounded-xl border border-purple-200 bg-purple-50/40 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-purple-700 block uppercase">Interview Stage</span>
               <span className="text-2xl font-black text-purple-700">{metrics.interviewStage}</span>
             </div>
-            <div className="bg-white p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 shadow-xs">
+            <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 shadow-xs min-w-0">
               <span className="text-[11px] font-bold text-emerald-700 block uppercase">Fulfilled</span>
               <span className="text-2xl font-black text-emerald-700">{metrics.fulfilledRequests}</span>
             </div>
@@ -306,7 +329,7 @@ export default function AdminDashboard() {
           {/* Main Operational Tabs */}
           <Tabs defaultValue="inquiries" className="space-y-6 w-full min-w-0">
             <div className="overflow-x-auto pb-1 max-w-full">
-              <TabsList className="bg-white p-1 rounded-xl border border-slate-200 inline-flex min-w-max">
+              <TabsList className="bg-white p-1 rounded-xl border border-slate-200 inline-flex h-auto flex-wrap sm:flex-nowrap gap-1 max-w-full">
                 <TabsTrigger value="inquiries" className="text-xs font-semibold px-4 py-2">
                   Employer Inquiries ({safeInquiries.length})
                 </TabsTrigger>
@@ -322,7 +345,7 @@ export default function AdminDashboard() {
             {/* TAB 1: EMPLOYER INQUIRIES */}
             <TabsContent value="inquiries" className="space-y-4 w-full min-w-0">
               <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full min-w-0">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 space-y-0 w-full min-w-0">
                   <div className="relative w-full sm:w-72 min-w-0">
                     <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                     <Input 
@@ -413,7 +436,7 @@ export default function AdminDashboard() {
             {/* TAB 2: CANDIDATE PROFILES */}
             <TabsContent value="candidates" className="space-y-4 w-full min-w-0">
               <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full min-w-0">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 space-y-0 w-full min-w-0">
                   <div className="relative w-full sm:w-72 min-w-0">
                     <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                     <Input 
@@ -505,7 +528,7 @@ export default function AdminDashboard() {
             {/* TAB 3: JOB OPENINGS CRUD */}
             <TabsContent value="jobs" className="space-y-4 w-full min-w-0">
               <Card className="border border-slate-200 overflow-hidden w-full min-w-0 shadow-xs">
-                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between w-full min-w-0">
+                <CardHeader className="p-4 border-b border-slate-200 bg-slate-50 flex flex-row items-center justify-between gap-3 space-y-0 w-full min-w-0">
                   <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Published Vacancies Directory
                   </span>
@@ -582,7 +605,7 @@ export default function AdminDashboard() {
             </DialogHeader>
 
             <div className="space-y-4 py-2 text-xs">
-              <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                 <div><strong>Email:</strong> {selectedInquiry.email}</div>
                 <div><strong>Phone:</strong> {selectedInquiry.phone}</div>
                 <div><strong>Role:</strong> {selectedInquiry.jobTitle}</div>
@@ -603,7 +626,7 @@ export default function AdminDashboard() {
 
               <div className="space-y-2 pt-2 border-t border-slate-200">
                 <label className="font-bold text-slate-700">Update Status:</label>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {["new", "in_review", "assigned", "fulfilled", "closed"].map((st) => (
                     <Button 
                       key={st}
@@ -636,7 +659,7 @@ export default function AdminDashboard() {
             </DialogHeader>
 
             <div className="space-y-4 py-2 text-xs">
-              <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                 <div><strong>Email:</strong> {selectedCandidate.email}</div>
                 <div><strong>Phone:</strong> {selectedCandidate.phone}</div>
                 <div><strong>Location:</strong> {selectedCandidate.currentLocation}</div>
@@ -701,7 +724,7 @@ export default function AdminDashboard() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="font-semibold text-slate-700">Department *</label>
                 <Input 
@@ -722,7 +745,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
                 <label className="font-semibold text-slate-700">Category *</label>
                 <Select 
