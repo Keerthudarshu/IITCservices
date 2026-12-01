@@ -62,24 +62,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             : "bg-white/90 backdrop-blur-md border-b border-slate-200/80 py-3"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 lg:gap-4 xl:gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6 flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
           
           {/* Corporate Brand Identity */}
           <Link href="/">
-            <div className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0">
-              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-gradient-to-br from-[#0B1D30] to-[#1E3A5F] text-white flex items-center justify-center font-bold shadow-xs border border-slate-700/80 group-hover:border-[#2563EB] group-hover:shadow-md transition-all shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0">
+              <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-[#0B1D30] to-[#1E3A5F] text-white flex items-center justify-center font-bold shadow-xs border border-slate-700/80 group-hover:border-[#2563EB] group-hover:shadow-md transition-all shrink-0">
                 <Building2 className="h-5 w-5 text-emerald-400" />
               </div>
               <div className="flex flex-col justify-center">
                 <div className="flex items-center gap-1.5 leading-none">
-                  <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#0B1D30] whitespace-nowrap">
+                  <span className="text-sm font-extrabold tracking-tight text-[#0B1D30] whitespace-nowrap">
                     INTERNATIONAL IT
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-[#2563EB] tracking-tight whitespace-nowrap">
                     CONSULTANT
                   </span>
                 </div>
-                <span className="text-[9.5px] sm:text-[10.5px] font-semibold text-slate-500 tracking-wider uppercase mt-1 leading-none whitespace-nowrap">
+                <span className="text-[9.5px] font-semibold text-slate-500 tracking-wider uppercase mt-1 leading-none whitespace-nowrap">
                   Recruitment & Workforce Solutions
                 </span>
               </div>
@@ -87,14 +87,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Navigation Links - Mathematically Aligned & Guaranteed No-Wrap */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 2xl:gap-3 shrink-0">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-2 shrink-0">
             {navLinks.map((link) => {
               const isActive = location === link.href;
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`whitespace-nowrap inline-flex items-center justify-center h-9 px-2.5 xl:px-3 text-xs xl:text-sm font-semibold rounded-lg transition-all leading-none ${
+                  className={`whitespace-nowrap inline-flex items-center justify-center h-9 px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] 2xl:text-sm font-semibold rounded-lg transition-all leading-none ${
                     isActive 
                       ? "text-[#2563EB] bg-blue-50/90 font-bold shadow-2xs" 
                       : "text-slate-700 hover:text-[#2563EB] hover:bg-slate-100/70"
@@ -112,7 +112,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/for-employers">
               <Button 
                 size="sm"
-                className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-sm px-3.5 xl:px-4 h-9 text-xs xl:text-sm whitespace-nowrap inline-flex items-center leading-none"
+                className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-sm px-3 xl:px-3.5 h-9 text-xs xl:text-[13px] whitespace-nowrap inline-flex items-center leading-none"
               >
                 <span>Request Workforce</span> <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </Button>

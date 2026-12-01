@@ -16,6 +16,29 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import type { EmployerInquiry, CandidateApplication, Job } from "@shared/schema";
 
+const INITIAL_JOB_FORM = {
+  title: "",
+  department: "",
+  industry: "Information Technology",
+  category: "White-Collar",
+  location: "",
+  workMode: "Hybrid",
+  employmentType: "Full-Time Permanent",
+  experienceLevel: "3-5 Years",
+  salaryRange: "Competitive",
+  description: "",
+  responsibilities: "",
+  requirements: "",
+  skills: "",
+  status: "published",
+};
+
+const JOB_STATUS_STYLES: Record<string, string> = {
+  published: "bg-emerald-100 text-emerald-800",
+  draft: "bg-amber-100 text-amber-800",
+  closed: "bg-slate-200 text-slate-700",
+};
+
 export default function AdminDashboard() {
   const { toast } = useToast();
 
@@ -57,24 +80,13 @@ export default function AdminDashboard() {
   const [selectedInquiry, setSelectedInquiry] = useState<EmployerInquiry | null>(null);
   const [selectedCandidate, setSelectedCandidate] = useState<CandidateApplication | null>(null);
 
-  // New Job Modal State
+  // Create / Edit / Delete Job Modal State
   const [isJobModalOpen, setIsJobModalOpen] = useState(false);
-  const [jobFormData, setJobFormData] = useState({
-    title: "",
-    department: "",
-    industry: "Information Technology",
-    category: "White-Collar",
-    location: "",
-    workMode: "Hybrid",
-    employmentType: "Full-Time Permanent",
-    experienceLevel: "3-5 Years",
-    salaryRange: "Competitive",
-    description: "",
-    responsibilities: "",
-    requirements: "",
-    skills: "",
-    status: "published",
-  });
+  const [editingJob, setEditingJob] = useState<Job | null>(null);
+  const [deletingJob, setDeletingJob] = useState<Job | null>(null);
+  const [isSavingJob, setIsSavingJob] = useState(false);
+  const [isDeletingJob, setIsDeletingJob] = useState(false);
+  const [jobFormData, setJobFormData] = useState(INITIAL_JOB_FORM);
 
   const loadAllData = async () => {
     setLoading(true);
@@ -184,33 +196,56 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleCreateJob = async (e: React.FormEvent) => {
+  const openCreateJobModal = () => {
+    setEditingJob(null);
+    setJobFormData(INITIAL_JOB_FORM);
+    setIsJobModalOpen(true);
+  };
+
+  const openEditJobModal = (job: Job) => {
+    setEditingJob(job);
+    setJobFormData({
+      title: job.title,
+      department: job.department,
+      industry: job.industry,
+      category: job.category,
+      location: job.location,
+      workMode: job.workMode,
+      employmentType: job.employmentType,
+      experienceLevel: job.experienceLevel,
+      salaryRange: job.salaryRange || "Competitive",
+      description: job.description,
+      responsibilities: job.responsibilities,
+      requirements: job.requirements,
+      skills: job.skills,
+      status: job.status || "published",
+    });
+    setIsJobModalOpen(true);
+  };
+
+  const handleSaveJob = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSavingJob(true);
     try {
-      const res = await fetch("/api/jobs", {
-        method: "POST",
+      const isEdit = Boolean(editingJob);
+      const endpoint = isEdit ? `/api/jobs/${editingJob!.id}` : "/api/jobs";
+      const method = isEdit ? "PATCH" : "POST";
+
+      const res = await fetch(endpoint, {
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(jobFormData),
       });
       if (res.ok) {
-        toast({ title: "Job Opening Published", description: "New vacancy is now live" });
-        setIsJobModalOpen(false);
-        setJobFormData({
-          title: "",
-          department: "",
-          industry: "Information Technology",
-          category: "White-Collar",
-          location: "",
-          workMode: "Hybrid",
-          employmentType: "Full-Time Permanent",
-          experienceLevel: "3-5 Years",
-          salaryRange: "Competitive",
-          description: "",
-          responsibilities: "",
-          requirements: "",
-          skills: "",
-          status: "published",
+        toast({
+          title: isEdit ? "Job Opening Updated" : "Job Opening Published",
+          description: isEdit
+            ? `Changes saved for ${editingJob!.jobCode}`
+            : "New vacancy is now live",
         });
+        setIsJobModalOpen(false);
+        setEditingJob(null);
+        setJobFormData(INITIAL_JOB_FORM);
         loadAllData();
       } else {
         const text = await res.text();
@@ -225,6 +260,32 @@ export default function AdminDashboard() {
       }
     } catch (err) {
       toast({ title: "Submission Failed", description: "Unable to reach server API.", variant: "destructive" });
+    } finally {
+      setIsSavingJob(false);
+    }
+  };
+
+  const handleDeleteJob = async () => {
+    if (!deletingJob) return;
+    setIsDeletingJob(true);
+    try {
+      const res = await fetch(`/api/jobs/${deletingJob.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        toast({
+          title: "Job Vacancy Deleted",
+          description: `${deletingJob.jobCode} (${deletingJob.title}) has been removed.`,
+        });
+        setDeletingJob(null);
+        loadAllData();
+      } else {
+        toast({ title: "Delete Failed", description: "Could not delete job vacancy.", variant: "destructive" });
+      }
+    } catch (err) {
+      toast({ title: "Delete Failed", description: "Unable to reach server API.", variant: "destructive" });
+    } finally {
+      setIsDeletingJob(false);
     }
   };
 
@@ -286,7 +347,7 @@ export default function AdminDashboard() {
               </Button>
               <Button 
                 size="sm" 
-                onClick={() => setIsJobModalOpen(true)}
+                onClick={openCreateJobModal}
                 className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold h-9"
               >
                 <Plus className="h-3.5 w-3.5 mr-1" /> Post New Vacancy
@@ -532,13 +593,13 @@ export default function AdminDashboard() {
                   <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Published Vacancies Directory
                   </span>
-                  <Button size="sm" onClick={() => setIsJobModalOpen(true)} className="bg-[#2563EB] text-white text-xs h-8">
+                  <Button size="sm" onClick={openCreateJobModal} className="bg-[#2563EB] text-white text-xs h-8">
                     <Plus className="h-3.5 w-3.5 mr-1" /> Add New Job
                   </Button>
                 </CardHeader>
 
                 <CardContent className="p-0 overflow-x-auto w-full min-w-0">
-                  <table className="w-full text-left text-xs min-w-[720px]">
+                  <table className="w-full text-left text-xs min-w-[820px]">
                     <thead className="bg-slate-100/75 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
                       <tr>
                         <th className="p-3.5">Job Code</th>
@@ -547,7 +608,7 @@ export default function AdminDashboard() {
                         <th className="p-3.5">Industry</th>
                         <th className="p-3.5">Location</th>
                         <th className="p-3.5">Status</th>
-                        <th className="p-3.5">Action</th>
+                        <th className="p-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -560,22 +621,40 @@ export default function AdminDashboard() {
                       ) : (
                         safeJobs.map((job) => (
                         <tr key={job.id} className="hover:bg-slate-50 transition-colors">
-                          <td className="p-3.5 font-mono font-bold text-slate-600">{job.jobCode}</td>
+                          <td className="p-3.5 font-mono font-bold text-slate-600 whitespace-nowrap">{job.jobCode}</td>
                           <td className="p-3.5 font-semibold text-slate-800">{job.title}</td>
                           <td className="p-3.5">{job.category}</td>
                           <td className="p-3.5">{job.industry}</td>
                           <td className="p-3.5 text-slate-500">{job.location}</td>
-                          <td className="p-3.5">
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">
+                          <td className="p-3.5 whitespace-nowrap">
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${JOB_STATUS_STYLES[job.status] || "bg-slate-100 text-slate-700"}`}>
                               {job.status}
                             </span>
                           </td>
-                          <td className="p-3.5">
-                            <Link href={`/jobs/${job.id}`}>
-                              <Button size="sm" variant="outline" className="h-7 text-[11px]">
-                                Preview
+                          <td className="p-3.5 whitespace-nowrap">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link href={`/jobs/${job.id}`}>
+                                <Button size="sm" variant="outline" className="h-7 px-2.5 text-[11px]">
+                                  Preview
+                                </Button>
+                              </Link>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-7 px-2.5 text-[11px] text-[#2563EB] border-blue-200 hover:bg-blue-50"
+                                onClick={() => openEditJobModal(job)}
+                              >
+                                <Edit className="h-3 w-3 mr-1" /> Edit
                               </Button>
-                            </Link>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-7 px-2.5 text-[11px] text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+                                onClick={() => setDeletingJob(job)}
+                              >
+                                <Trash2 className="h-3 w-3 mr-1" /> Delete
+                              </Button>
+                            </div>
                           </td>
                         </tr>
                       ))
@@ -701,19 +780,27 @@ export default function AdminDashboard() {
         </Dialog>
       )}
 
-      {/* Post New Job Modal */}
-      <Dialog open={isJobModalOpen} onOpenChange={setIsJobModalOpen}>
+      {/* Create / Edit Job Modal */}
+      <Dialog
+        open={isJobModalOpen}
+        onOpenChange={(open) => {
+          setIsJobModalOpen(open);
+          if (!open) setEditingJob(null);
+        }}
+      >
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-[#102A43]">
-              Post New Verified Job Vacancy
+              {editingJob ? `Edit Job Vacancy (${editingJob.jobCode})` : "Post New Verified Job Vacancy"}
             </DialogTitle>
             <DialogDescription className="text-xs text-slate-500">
-              Listing will be publicly visible to qualified candidates.
+              {editingJob
+                ? "Update role specifications, hiring status, or eligibility requirements."
+                : "Listing will be publicly visible to qualified candidates."}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleCreateJob} className="space-y-4 pt-2 text-xs">
+          <form onSubmit={handleSaveJob} className="space-y-4 pt-2 text-xs">
             <div className="space-y-1">
               <label className="font-semibold text-slate-700">Job Title *</label>
               <Input 
@@ -786,6 +873,46 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="space-y-1">
+                <label className="font-semibold text-slate-700">Employment Type *</label>
+                <Select 
+                  value={jobFormData.employmentType} 
+                  onValueChange={(val) => setJobFormData({ ...jobFormData, employmentType: val })}
+                >
+                  <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Full-Time Permanent">Full-Time Permanent</SelectItem>
+                    <SelectItem value="Contract Staffing">Contract Staffing</SelectItem>
+                    <SelectItem value="Direct Hire">Direct Hire</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <label className="font-semibold text-slate-700">Experience Level *</label>
+                <Input 
+                  placeholder="e.g. 3-5 Years" 
+                  value={jobFormData.experienceLevel}
+                  onChange={(e) => setJobFormData({ ...jobFormData, experienceLevel: e.target.value })}
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-semibold text-slate-700">Listing Status *</label>
+                <Select 
+                  value={jobFormData.status} 
+                  onValueChange={(val) => setJobFormData({ ...jobFormData, status: val })}
+                >
+                  <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="published">Published</SelectItem>
+                    <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="closed">Closed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
             <div className="space-y-1">
               <label className="font-semibold text-slate-700">Required Skills *</label>
               <Input 
@@ -830,16 +957,62 @@ export default function AdminDashboard() {
             </div>
 
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
-              <Button type="button" variant="outline" onClick={() => setIsJobModalOpen(false)}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setIsJobModalOpen(false);
+                  setEditingJob(null);
+                }}
+              >
                 Cancel
               </Button>
-              <Button type="submit" className="bg-[#2563EB] text-white font-bold">
-                Publish Vacancy
+              <Button type="submit" disabled={isSavingJob} className="bg-[#2563EB] text-white font-bold">
+                {isSavingJob ? "Saving..." : editingJob ? "Save Changes" : "Publish Vacancy"}
               </Button>
             </div>
           </form>
         </DialogContent>
       </Dialog>
+
+      {/* Delete Job Confirmation Modal */}
+      {deletingJob && (
+        <Dialog open={!!deletingJob} onOpenChange={() => setDeletingJob(null)}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold text-red-700 flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-red-600 shrink-0" />
+                Delete Job Vacancy
+              </DialogTitle>
+              <DialogDescription className="text-xs text-slate-600 pt-1">
+                Are you sure you want to permanently remove{" "}
+                <strong className="text-slate-900">{deletingJob.jobCode} — {deletingJob.title}</strong>?
+                This action cannot be undone.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setDeletingJob(null)}
+                disabled={isDeletingJob}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={isDeletingJob}
+                onClick={handleDeleteJob}
+                className="bg-red-600 hover:bg-red-700 text-white font-semibold"
+              >
+                {isDeletingJob ? "Deleting..." : "Delete Vacancy"}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
 
     </Layout>
   );
